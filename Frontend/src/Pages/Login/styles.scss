@@ -1,0 +1,95 @@
+.container-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: lightgreen;
+  .login-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .login-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #0009;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 5px 15px 15px rgba(0, 0, 0, 0.3);
+    .logo-login {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+
+      img {
+        width: 8rem;
+        display: block;
+      }
+    }
+    .title {
+      margin-bottom: 2px;
+      color: black;
+      text-align: center;
+    }
+    .subtitle {
+      margin-bottom: 1.5rem;
+      color: black;
+      text-align: center;
+    }
+  }
+
+  .lembrar-me {
+    display: flex;
+    padding: 0.5rem 0;
+    color: black;
+
+    input[type="checkbox"] {
+      margin-right: 0.5rem;
+    }
+  }
+
+  .acoes {
+    display: flex;
+    justify-content: center;
+    gap: 1.3rem;
+
+    button {
+      padding: 10px 20px;
+      background-color: #008616;
+      color: #000000;
+      box-shadow: 2px 5px 2px rgba(0, 0, 0, 0.1);
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 11rem;
+      height: 5vh;
+      -webkit-text-stroke: thin;
+      &:hover {
+        background-color: lightgreen;
+      }
+    }
+  }
+  .cadastro-link {
+    padding-top: 1.2rem;
+    color: black;
+    text-align: center;
+
+    a {
+      color: lightgreen;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  }
+  .copyright {
+    margin-top: 2.5rem;
+    color: black;
+    text-align: center;
+    font-weight: bold;
+  }
+}
