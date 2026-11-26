@@ -214,4 +214,29 @@ router.get("/total-produtos", (req, res) => {
   });
 });
 
+router.post("/Registrar-produto", async (req, res) => {
+  const { nome, descricao, categoria, preco, estoque,  } = req.body;
+
+  const sql = `
+    INSERT INTO produtos (Nome, Descricao, Categoria, Preco, Estoque)
+    VALUES (?, ?, ?, ?, ?)
+  `;
+  connection.query(
+    sql,
+    [nome, descricao, categoria, preco, estoque],
+    (erro, resultado) => {
+      if (erro) {
+        console.error("Erro ao cadastrar produto:", erro);
+        return res.status(500).json({
+          mensagem: "Erro ao cadastrar produto.",
+        });
+      }
+
+      return res.status(201).json({
+        mensagem: "Produto cadastrado com sucesso!",
+      });
+    }
+  );
+});
+
 module.exports = router;

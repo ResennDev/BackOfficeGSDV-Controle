@@ -7,6 +7,7 @@ import { Login } from "../Pages/Login";
 import { Cadastro } from "../Pages/Cadastro";
 import { Home } from "../Pages/Home";
 import { Produtos } from "../Pages/Produtos";
+import { RegistrarProduto } from "../Pages/Registrar-produto";
 
 function RotaPrivada({ children }: { children: ReactNode }) {
   const [autenticado, setAutenticado] = useState<boolean | null>(null);
@@ -101,7 +102,16 @@ export const RoutesApp = () => {
             </RotaPrivada>
           }
         />
-        
+
+        <Route
+          path="/registrar-produto"
+          element={
+            <RotaPrivada>
+              <RegistrarProduto />
+            </RotaPrivada>
+          }
+        />
+
       </Routes>
     </BrowserRouter>
   );

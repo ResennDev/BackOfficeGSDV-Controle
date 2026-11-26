@@ -30,9 +30,17 @@ export function Home() {
   const navigate = useNavigate();
 
   const [usuario, setUsuario] = useState<Usuario | null>(null);
-  const [sidebarAberta, setSidebarAberta] = useState(false);
+  const [sidebarAberta, setSidebarAberta] = useState(true);
   const [totalUsuarios, setTotalUsuarios] = useState(0);
   const [totalProdutos, setTotalProdutos] = useState(0);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setSidebarAberta(false);
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     async function buscarUsuario() {
