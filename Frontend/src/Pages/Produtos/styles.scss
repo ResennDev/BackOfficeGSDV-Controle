@@ -1,6 +1,6 @@
 .container-produtos-page {
   min-height: 100vh;
-  background-color: #f5f5f5;
+  background-color: #e8ffec;
 
   .button-sidebar {
     position: fixed;
@@ -23,7 +23,7 @@
   padding: 30px;
   color: black;
 
-  margin-left: 0;
+  margin-left: 82px;
   transition: margin-left 0.5s ease;
 }
 
@@ -32,7 +32,7 @@
 }
 
 .container-produtos.menu-fechado {
-  margin-left: 0;
+  margin-left: 70px;
 }
 
 .produtos-header {
@@ -53,10 +53,10 @@
     font-size: 28px;
   }
 
-  button {
+  .add-produto {
     margin-left: auto;
 
-    padding: 12px 20px;
+    padding: 8px 10px;
 
     border: none;
     border-radius: 8px;
@@ -108,12 +108,13 @@
 
   table {
     width: 100%;
+    table-layout: auto;
     border-collapse: collapse;
 
     th,
     td {
       padding: 15px;
-      text-align: left;
+      text-align: center;
       border-bottom: 1px solid #eee;
     }
 
@@ -125,25 +126,63 @@
     tbody tr:hover {
       background-color: #f5f5f5;
     }
+  }
+
+  th:last-child,
+  td:last-child {
+    width: 1%;
+    white-space: nowrap;
+  }
+
+  .acoes-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    flex-wrap: nowrap;
+    white-space: nowrap;
 
     button {
-      margin-right: 5px;
+      width: auto;
+      min-width: 0;
 
-      padding: 6px 9px;
+      padding: 5px 10px;
+      background-color: #008616;
 
-      border: none;
-      border-radius: 6px;
+      &:hover {
+        background-color: #006f12;
+      }
 
-      font-size: 13px;
-
-      cursor: pointer;
+      .MuiButton-startIcon {
+        margin: 0 6px 0 0;
+      }
     }
   }
 
   .coluna-descricao {
-    max-width: 500px;
+    max-width: 400px;
+
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+}
+
+.container-produtos.menu-aberto {
+  .produtos-tabela {
+    .acoes-container {
+      button {
+        width: 50px;
+        min-width: 50px;
+
+        padding: 5px;
+
+        .MuiButton-startIcon {
+          margin: 0;
+        }
+      }
+    }
   }
 }

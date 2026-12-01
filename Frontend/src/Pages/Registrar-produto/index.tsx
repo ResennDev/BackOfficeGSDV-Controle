@@ -3,6 +3,7 @@ import IconButton from "@mui/material/IconButton";
 import MenuIcon from "@mui/icons-material/Menu";
 import { useEffect, useState } from "react";
 import "./styles.scss";
+import { FormRegistroProps } from "../../Components/FormRegistro";
 
 export function RegistrarProduto() {
   const [sidebarAberta, setSidebarAberta] = useState(true);
@@ -20,25 +21,16 @@ export function RegistrarProduto() {
       <Sidebar aberta={sidebarAberta} setAberta={setSidebarAberta} />
 
       <div
-        className={`button-sidebar ${
+        className={`container-registro ${
           sidebarAberta ? "menu-aberto" : "menu-fechado"
         }`}
       >
-        <IconButton
-          className="menu-button"
-          onClick={() => setSidebarAberta(!sidebarAberta)}
-        >
-          <MenuIcon />
-        </IconButton>
+        <h2>Registrar Produto</h2>
+        <form className="registrar-produto-form">
+          <FormRegistroProps />
+        </form>
       </div>
 
-      <div
-        className={`container-registro ${
-          sidebarAberta ? "menu-aberto" : "menu-fechado"}`}
-      >
-        <h2>Registrar Produto</h2>
-        <form className="registrar-produto-form"></form>
-      </div>
     </div>
   );
 }

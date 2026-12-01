@@ -116,17 +116,6 @@ export function Home() {
     <div className="container-home">
       <Sidebar aberta={sidebarAberta} setAberta={setSidebarAberta} />
 
-      <div
-        className={`button-sidebar ${sidebarAberta ? "menu-aberto" : "menu-fechado"}`}
-      >
-        <IconButton
-          className="menu-button"
-          onClick={() => setSidebarAberta(!sidebarAberta)}
-        >
-          <MenuIcon />
-        </IconButton>
-      </div>
-
       <main
         className={`home-content ${sidebarAberta ? "menu-aberto" : "menu-fechado"}`}
       >

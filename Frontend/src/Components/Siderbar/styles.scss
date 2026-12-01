@@ -1,6 +1,7 @@
 .sidebar {
-  width: 240px;
+  width: 70px;
   height: 100vh;
+
   background-color: lightgreen;
   color: black;
 
@@ -11,12 +12,47 @@
   left: 0;
   top: 0;
 
-  transition: transform 0.5s ease;
+  overflow: hidden;
+
+  transition: width 0.3s ease;
+
+  z-index: 1000;
+}
+
+.sidebar-aberta {
+  width: 240px;
+}
+
+// conferir se o fixado esta sendo utilizado
+.sidebar-fixada {
+  width: 240px;
 }
 
 .sidebar-logo {
-  padding: 10px 20px;
+  min-height: 108px;
+
+  padding: 10px 15px;
+
   border-bottom: 1px solid black;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  box-sizing: border-box;
+
+  .logo {
+    display: flex;
+
+    height: 46px;
+
+    transition: 0.2s;
+  }
+
+  .sidebar-logo-texto {
+    overflow: hidden;
+    white-space: nowrap;
+  }
 
   h2 {
     margin: 0;
@@ -29,25 +65,69 @@
   }
 }
 
+.sidebar-lock {
+  flex-shrink: 0;
+
+  color: black !important;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.25);
+  }
+}
+
 .sidebar-menu {
   display: flex;
   flex-direction: column;
-  padding: 20px 12px;
+
+  padding: 20px 5px;
+
   gap: 6px;
 
   a {
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+
     color: black;
     text-decoration: none;
     font-weight: bold;
-    padding: 12px;
+
+    padding: 0 10px;
+
     border-radius: 8px;
 
     transition: 0.2s;
 
+    white-space: nowrap;
+
     &:hover {
-      background-color: rgba(0, 0, 0, 0.4);
+      background-color: rgba(0, 0, 0, 0.25);
     }
   }
+}
+
+.menu-icone {
+  min-width: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 20px;
+}
+
+.menu-texto {
+  margin-left: 8px;
+
+  opacity: 0;
+
+  transition: opacity 0.15s ease;
+}
+
+.sidebar-aberta .menu-texto,
+.sidebar-fixada .menu-texto {
+  opacity: 1;
 }
 
 .sidebar-footer {
@@ -56,33 +136,27 @@
   border-top: 2px solid black;
   font-weight: bold;
 
-  span {
+  .footer-text {
     display: block;
     font-size: 12px;
     line-height: 1.4;
-    white-space: normal;
   }
 
-  button {
-    width: 100%;
-    padding: 11px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-
-    background-color: lightgreen;
-    color: white;
-
-    &:hover {
-      background-color: #4b5563;
-    }
+  .footer-icon {
+    display: none;
+    font-size: 15px;
+    text-align: center;
   }
 }
 
-.sidebar-fechada {
-  transform: translateX(-100%);
+.sidebar-fechada .sidebar-footer {
+  padding: 10px 0;
 }
 
-.sidebar-fechada > * {
-  visibility: hidden;
+.sidebar-fechada .footer-text {
+  display: none;
+}
+
+.sidebar-fechada .footer-icon {
+  display: block;
 }

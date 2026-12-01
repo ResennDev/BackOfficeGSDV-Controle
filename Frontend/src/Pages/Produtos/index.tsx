@@ -1,6 +1,8 @@
 import { Sidebar } from "../../Components/Siderbar";
-import IconButton from "@mui/material/IconButton";
-import MenuIcon from "@mui/icons-material/Menu";
+import Button from "@mui/material/Button";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import EditIcon from "@mui/icons-material/Edit";
+import DeleteIcon from "@mui/icons-material/Delete";
 import { useEffect, useState } from "react";
 import "./styles.scss";
 
@@ -20,19 +22,6 @@ export function Produtos() {
       <Sidebar aberta={sidebarAberta} setAberta={setSidebarAberta} />
 
       <div
-        className={`button-sidebar ${
-          sidebarAberta ? "menu-aberto" : "menu-fechado"
-        }`}
-      >
-        <IconButton
-          className="menu-button"
-          onClick={() => setSidebarAberta(!sidebarAberta)}
-        >
-          <MenuIcon />
-        </IconButton>
-      </div>
-
-      <div
         className={`container-produtos ${
           sidebarAberta ? "menu-aberto" : "menu-fechado"
         }`}
@@ -40,7 +29,13 @@ export function Produtos() {
         <div className="produtos-header">
           <h2>Produtos</h2>
 
-          <button type="button">+ Novo Produto</button>
+          <Button
+            className="add-produto"
+            variant="contained"
+            href="./Registrar-produto"
+          >
+            + Novo Produto
+          </Button>
         </div>
 
         <div className="produtos-pesquisa">
@@ -64,6 +59,7 @@ export function Produtos() {
             <tbody>
               <tr>
                 <td>Mouse Gamer</td>
+
                 <td className="coluna-descricao">
                   Mouse gamer ergonômicoMouse gamer ergonômicoMouse gamer
                   ergonômicoMouse gamer ergonômicoMouse gamer ergonômicoMouse
@@ -77,14 +73,41 @@ export function Produtos() {
                   ergonômicoMouse gamer ergonômicoMouse gamer ergonômicoMouse
                   gamer ergonômicoMouse gamer ergonômicoMouse gamer ergonômico
                 </td>
+
                 <td>Periféricos</td>
+
                 <td>R$ 89,90</td>
+
                 <td>25</td>
+
                 <td>Ativo</td>
+
                 <td>
-                  <button>Visualizar</button>
-                  <button>Editar</button>
-                  <button>Excluir</button>
+                  <div className="acoes-container">
+                    <Button
+                      className="acao-visualizar"
+                      variant="contained"
+                      startIcon={<VisibilityIcon />}
+                    >
+                      {!sidebarAberta && <span>Visualizar</span>}
+                    </Button>
+
+                    <Button
+                      className="acao-editar"
+                      variant="contained"
+                      startIcon={<EditIcon />}
+                    >
+                      {!sidebarAberta && <span>Editar</span>}
+                    </Button>
+
+                    <Button
+                      className="acao-excluir"
+                      variant="contained"
+                      startIcon={<DeleteIcon />}
+                    >
+                      {!sidebarAberta && <span>Excluir</span>}
+                    </Button>
+                  </div>
                 </td>
               </tr>
             </tbody>
