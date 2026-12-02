@@ -1,9 +1,7 @@
 import { Sidebar } from "../../Components/Siderbar";
-import IconButton from "@mui/material/IconButton";
-import MenuIcon from "@mui/icons-material/Menu";
 import { useEffect, useState } from "react";
 import "./styles.scss";
-import { FormRegistroProps } from "../../Components/FormRegistro";
+import { FormRegistro } from "../../Components/FormRegistro";
 
 export function RegistrarProduto() {
   const [sidebarAberta, setSidebarAberta] = useState(true);
@@ -26,11 +24,9 @@ export function RegistrarProduto() {
         }`}
       >
         <h2>Registrar Produto</h2>
-        <form className="registrar-produto-form">
-          <FormRegistroProps />
-        </form>
-      </div>
 
+          <FormRegistro />
+      </div>
     </div>
   );
 }

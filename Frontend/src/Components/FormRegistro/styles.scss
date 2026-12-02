@@ -1,0 +1,59 @@
+.form-registro {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  // align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 25px;
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+
+    margin-bottom: 15px;
+
+    label {
+      margin-bottom: 5px;
+
+      font-weight: bold;
+    }
+
+    input {
+      padding: 8px 10px;
+
+      border: 1px solid #ccc;
+      border-radius: 8px;
+
+      font-size: 15px;
+
+      outline: none;
+
+      &:focus {
+        border-color: #008616;
+      }
+    }
+  }
+
+  .btn-registrar-produto {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+
+    padding: 8px 10px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #008616;
+    color: white;
+
+    font-weight: bold;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #006f12;
+    }
+  }
+}
