@@ -35,41 +35,55 @@
   margin-left: 70px;
 }
 
-.produtos-header {
-  position: relative;
+// .produtos-header {
+//   position: relative;
 
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+//   display: flex;
+//   align-items: center;
+//   justify-content: space-between;
 
-  margin-bottom: 25px;
+//   margin-bottom: 25px;
+
+//   h2 {
+//     position: absolute;
+//     left: 50%;
+//     transform: translateX(-50%);
+
+//     margin: 0;
+//     font-size: 28px;
+//   }
+
+//   button {
+//     margin-left: auto;
+
+//     padding: 12px 20px;
+
+//     border: none;
+//     border-radius: 8px;
+
+//     background-color: #008616;
+//     color: white;
+
+//     font-weight: bold;
+//     cursor: pointer;
+
+//     &:hover {
+//       background-color: #006d12;
+//     }
+//   }
+// }
+
+.container-titulo {
+  text-align: center;
+  margin-bottom: 30px;
 
   h2 {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-
-    margin: 0;
     font-size: 28px;
+    margin-bottom: 10px;
   }
 
-  button {
-    margin-left: auto;
-
-    padding: 12px 20px;
-
-    border: none;
-    border-radius: 8px;
-
-    background-color: #008616;
-    color: white;
-
-    font-weight: bold;
-    cursor: pointer;
-
-    &:hover {
-      background-color: #006d12;
-    }
+  p {
+    font-size: 16px;
+    color: #555;
   }
 }
-

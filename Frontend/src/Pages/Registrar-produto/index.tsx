@@ -23,7 +23,10 @@ export function RegistrarProduto() {
           sidebarAberta ? "menu-aberto" : "menu-fechado"
         }`}
       >
-        <h2>Registrar Produto</h2>
+        <div className="container-titulo">
+          <h2>Registrar Produto</h2>
+          <p>Preencha os campos abaixo para registrar um novo produto.</p>
+        </div>
 
           <FormRegistro />
       </div>
