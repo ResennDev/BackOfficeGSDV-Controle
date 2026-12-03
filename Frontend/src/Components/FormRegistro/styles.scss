@@ -1,59 +1,88 @@
 .form-registro {
-  position: relative;
-
-  display: flex;
-  flex-direction: column;
-  // align-items: center;
-  justify-content: space-between;
-
-  margin-bottom: 25px;
+  background-color: white;
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 
   .form-group {
     display: flex;
     flex-direction: column;
+    gap: 20px;
+  }
 
-    margin-bottom: 15px;
+  label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: black;
+  }
 
-    label {
-      margin-bottom: 5px;
+  input,
+  textarea,
+  select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 11px 12px;
 
-      font-weight: bold;
-    }
+    border: 1px solid #ccc;
+    border-radius: 8px;
 
-    input {
-      padding: 8px 10px;
+    font-size: 15px;
+    outline: none;
 
-      border: 1px solid #ccc;
-      border-radius: 8px;
-
-      font-size: 15px;
-
-      outline: none;
-
-      &:focus {
-        border-color: #008616;
-      }
+    &:focus {
+      border-color: #008616;
+      box-shadow: 0 0 0 2px rgba(0, 134, 22, 0.1);
     }
   }
 
-  .btn-registrar-produto {
-    position: absolute;
-    bottom: 0;
-    right: 0;
+  textarea {
+    min-height: 100px;
+    resize: none;
+    font-family: inherit;
+  }
 
-    padding: 8px 10px;
+  .form-linha {
+    display: flex;
+    gap: 20px;
 
-    border: none;
-    border-radius: 8px;
+    > div {
+      flex: 1;
+    }
+  }
 
-    background-color: #008616;
-    color: white;
+  .form-status {
+    max-width: 250px;
+  }
 
-    font-weight: bold;
-    cursor: pointer;
+  .form-btns {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
 
-    &:hover {
-      background-color: #006f12;
+    margin-top: 15px;
+
+    .btn-cancelar,
+    .btn-salvar {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .btn-cancelar {
+      background-color: #af0000;
+
+      &:hover {
+        background-color: #9b0000;
+      }
+    }
+
+    .btn-salvar {
+      background-color: #008616;
+
+      &:hover {
+        background-color: #006f12;
+      }
     }
   }
 }
