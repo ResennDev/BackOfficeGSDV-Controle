@@ -1,4 +1,3 @@
-
 const express = require("express");
 const cors = require("cors");
 const session = require("express-session");
@@ -7,6 +6,7 @@ require("dotenv").config();
 
 const authRoutes = require("./routes/authRoutes");
 const sessionStore = require("./database/sessionStore");
+const produtosRoutes = require("./routes/produtoRoutes");
 
 const app = express();
 
@@ -52,6 +52,7 @@ app.use(
 
 // Rotas de autenticação
 app.use("/auth", authRoutes);
+app.use("/produtos", produtosRoutes);
 
 // Teste da API
 app.get("/", (req, res) => {

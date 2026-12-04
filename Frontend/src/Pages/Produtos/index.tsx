@@ -3,11 +3,26 @@ import Button from "@mui/material/Button";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
+import Tooltip from "@mui/material/Tooltip";
 import { useEffect, useState } from "react";
+import axios from "axios";
 import "./styles.scss";
+
+interface Produto {
+  idProdutos: number;
+  Nome: string;
+  Descricao: string;
+  Categoria: string;
+  Preco: number;
+  Estoque: number;
+  Status: "Ativo" | "Inativo";
+  DataCadastro: string;
+  DataAtualizacao: string;
+}
 
 export function Produtos() {
   const [sidebarAberta, setSidebarAberta] = useState(true);
+  const [produtos, setProdutos] = useState<Produto[]>([]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -15,6 +30,25 @@ export function Produtos() {
     }, 2000);
 
     return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    async function buscarProdutos() {
+      try {
+        const url =
+          window.location.hostname === "localhost"
+            ? "http://localhost:3001/produtos"
+            : "/api/produtos";
+
+        const resposta = await axios.get(url);
+
+        setProdutos(resposta.data);
+      } catch (erro) {
+        console.error("Erro ao buscar produtos:", erro);
+      }
+    }
+
+    buscarProdutos();
   }, []);
 
   return (
@@ -46,70 +80,85 @@ export function Produtos() {
           <table>
             <thead>
               <tr>
-                <th>Nome</th>
+                <th className="coluna-nome">Nome</th>
                 <th className="coluna-descricao">Descrição</th>
                 <th>Categoria</th>
                 <th>Preço</th>
                 <th>Estoque</th>
                 <th>Status</th>
-                <th>Ações</th>
+                <th>Data de Cadastro</th>
+                <th>Última Atualização</th>
+                <th className="coluna-acoes">Ações</th>
               </tr>
             </thead>
 
             <tbody>
-              <tr>
-                <td>Mouse Gamer</td>
+              {produtos.map((produto) => (
+                <tr key={produto.idProdutos}>
+                  <td className="coluna-nome">
+                    <span>{produto.Nome}</span>
+                  </td>
 
-                <td className="coluna-descricao">
-                  Mouse gamer ergonômicoMouse gamer ergonômicoMouse gamer
-                  ergonômicoMouse gamer ergonômicoMouse gamer ergonômicoMouse
-                  gamer ergonômicoMouse gamer ergonômicoMouse gamer
-                  ergonômicoMouse gamer ergonômicoMouse gamer ergonômicoMouse
-                  gamer ergonômicoMouse gamer ergonômicoMouse gamer
-                  ergonômicoMouse gamer ergonômicoMouse gamer ergonômicoMouse
-                  gamer ergonômicoMouse gamer ergonômicoMouse gamer
-                  ergonômicoMouse gamer ergonômicoMouse gamer ergonômicoMouse
-                  gamer ergonômicoMouse gamer ergonômicoMouse gamer
-                  ergonômicoMouse gamer ergonômicoMouse gamer ergonômicoMouse
-                  gamer ergonômicoMouse gamer ergonômicoMouse gamer ergonômico
-                </td>
+                  <td className="coluna-descricao">
+                    <span>{produto.Descricao}</span>
+                  </td>
 
-                <td>Periféricos</td>
+                  <td>{produto.Categoria}</td>
 
-                <td>R$ 89,90</td>
+                  <td>
+                    {Number(produto.Preco).toLocaleString("pt-BR", {
+                      style: "currency",
+                      currency: "BRL",
+                    })}
+                  </td>
 
-                <td>25</td>
+                  <td>{produto.Estoque}</td>
 
-                <td>Ativo</td>
+                  <td>{produto.Status}</td>
 
-                <td>
-                  <div className="acoes-container">
-                    <Button
-                      className="acao-visualizar"
-                      variant="contained"
-                      startIcon={<VisibilityIcon />}
-                    >
-                      {!sidebarAberta && <span>Visualizar</span>}
-                    </Button>
+                  <td>
+                    {new Date(produto.DataCadastro).toLocaleString("pt-BR")}
+                  </td>
 
-                    <Button
-                      className="acao-editar"
-                      variant="contained"
-                      startIcon={<EditIcon />}
-                    >
-                      {!sidebarAberta && <span>Editar</span>}
-                    </Button>
+                  <td>
+                    {new Date(produto.DataAtualizacao).toLocaleString("pt-BR")}
+                  </td>
 
-                    <Button
-                      className="acao-excluir"
-                      variant="contained"
-                      startIcon={<DeleteIcon />}
-                    >
-                      {!sidebarAberta && <span>Excluir</span>}
-                    </Button>
-                  </div>
-                </td>
-              </tr>
+                  <td className="coluna-acoes">
+                    <div className="acoes-container">
+                      <Tooltip title="Visualizar produto" arrow>
+                        <Button
+                          className="acao-visualizar"
+                          variant="contained"
+                          aria-label="Visualizar produto"
+                        >
+                          <VisibilityIcon />
+                        </Button>
+                      </Tooltip>
+
+                      <Tooltip title="Editar produto" arrow>
+                        <Button
+                          className="acao-editar"
+                          variant="contained"
+                          aria-label="Editar produto"
+                        >
+                          <EditIcon />
+                        </Button>
+                      </Tooltip>
+
+                      <Tooltip title="Excluir produto" arrow>
+                        <Button
+                          className="acao-excluir"
+                          variant="contained"
+                          aria-label="Excluir produto"
+                        >
+                          <DeleteIcon />
+                        </Button>
+                      </Tooltip>
+                    </div>
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>

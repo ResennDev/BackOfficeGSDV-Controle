@@ -134,29 +134,75 @@
     white-space: nowrap;
   }
 
+  .coluna-nome {
+    width: 180px;
+    min-width: 180px;
+    max-width: 180px;
+
+    span {
+      display: block;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .coluna-descricao {
+    width: 280px;
+    min-width: 280px;
+    max-width: 280px;
+
+    span {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: normal;
+      word-break: break-word;
+    }
+  }
+
+  .coluna-acoes {
+    min-width: 140px;
+    text-align: center !important;
+  }
+
   .acoes-container {
     display: flex;
     align-items: center;
     justify-content: center;
-
-    gap: 8px;
-
+    gap: 10px;
     flex-wrap: nowrap;
-    white-space: nowrap;
 
     button {
-      width: auto;
-      min-width: 0;
+      min-width: 35px;
+      width: 35px;
+      height: 35px;
+      padding: 8px;
 
-      padding: 5px 10px;
       background-color: #008616;
+      color: white;
 
       &:hover {
         background-color: #006f12;
       }
+    }
 
-      .MuiButton-startIcon {
-        margin: 0 6px 0 0;
+    .acao-editar {
+      background-color: #374151 !important;
+
+      &:hover {
+        background-color: #1f2937 !important;
+      }
+    }
+
+    .acao-excluir {
+      background-color: #b00020 !important;
+
+      &:hover {
+        background-color: #8c001a !important;
       }
     }
   }
@@ -167,22 +213,5 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-}
-
-.container-produtos.menu-aberto {
-  .produtos-tabela {
-    .acoes-container {
-      button {
-        width: 50px;
-        min-width: 50px;
-
-        padding: 5px;
-
-        .MuiButton-startIcon {
-          margin: 0;
-        }
-      }
-    }
   }
 }
