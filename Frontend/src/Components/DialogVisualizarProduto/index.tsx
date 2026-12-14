@@ -9,8 +9,8 @@ import {
   Button,
   Divider,
 } from "@mui/material";
-
 import type { Produto } from "../../Types/Produto";
+import "./styles.scss";
 
 interface DialogVisualizarProdutoProps {
   produto: Produto | null;
@@ -23,137 +23,109 @@ export function DialogVisualizarProduto({
 }: DialogVisualizarProdutoProps) {
   return (
     <Dialog
+      className="visu-produto-form"
       open={produto !== null}
       onClose={onClose}
       fullWidth
       maxWidth="md"
-      sx={{
-        "& .MuiDialog-paper": {
-          borderRadius: 3,
-          padding: 1,
-          maxHeight: "85vh",
-          margin: 2,
-        },
-      }}
     >
-      <DialogTitle sx={{ fontWeight: 600 }}>Detalhes do Produto</DialogTitle>
+      {/* Cabeçalho */}
+      <DialogTitle className="visu-produto-header">
+        Detalhes do Produto
+      </DialogTitle>
 
-      <DialogContent
-        dividers
-        sx={{
-          overflowY: "auto",
-          padding: 2,
-        }}
-      >
+      {/* Conteúdo */}
+      <DialogContent className="visu-produto-conteudo" dividers>
         {produto && (
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-            {/* Identificação */}
-            <Box>
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  flexWrap: "wrap",
-                  gap: 1,
-                }}
-              >
-                <Typography variant="h5" sx={{ fontWeight: 600 }}>
+          <Box className="visu-produto-layout">
+            {/* Identificação do produto */}
+            <Box className="visu-produto-identificacao">
+              <Box className="visu-produto-identificacao-header">
+                <Typography className="visu-produto-nome" variant="h5">
                   {produto.Nome}
                 </Typography>
 
                 <Chip
+                  className="visu-produto-status"
                   label={produto.Status}
                   color={produto.Status === "Ativo" ? "success" : "error"}
                   size="small"
-                  sx={{ fontWeight: 600 }}
                 />
               </Box>
 
               <Typography
+                className="visu-produto-codigo"
                 variant="body2"
                 color="text.secondary"
-                sx={{ mt: 0.5 }}
               >
                 Código do produto: #{produto.idProdutos}
               </Typography>
 
-              <Box sx={{ mt: 2 }}>
-                <Typography sx={{ fontWeight: 600, variant: "body2" }}>
+              <Divider className="visu-produto-divisor" />
+
+              {/* Descrição */}
+              <Box className="visu-produto-descricao">
+                <Typography
+                  className="visu-produto-descricao-titulo"
+                  variant="body1"
+                >
                   Descrição
                 </Typography>
 
-                <Typography color="text.secondary">
+                <Typography
+                  className="visu-produto-descricao-texto"
+                  color="text.secondary"
+                >
                   {produto.Descricao || "Nenhuma descrição informada."}
                 </Typography>
               </Box>
             </Box>
 
-            <Divider />
+            <Divider className="visu-produto-divisor" />
 
             {/* Informações comerciais */}
-            <Box
-              sx={{
-                display: "grid",
-                gridTemplateColumns: {
-                  xs: "1fr",
-                  sm: "repeat(2, minmax(0, 1fr))",
-                },
-                gap: 1.5,
-              }}
-            >
+            <Box className="visu-produto-informacoes">
               {/* Categoria */}
-              <Box
-                sx={{
-                  backgroundColor: "#f4f7f5",
-                  borderRadius: 2,
-                  padding: 1.5,
-                }}
-              >
-                <Typography variant="body2" color="text.secondary">
+              <Box className="visu-produto-card">
+                <Typography
+                  className="visu-produto-card-label"
+                  variant="body2"
+                  color="text.secondary"
+                >
                   Categoria
                 </Typography>
 
-                <Typography sx={{ fontWeight: 600 }}>{produto.Categoria}</Typography>
+                <Typography className="visu-produto-card-valor">
+                  {produto.Categoria}
+                </Typography>
               </Box>
 
               {/* Estoque */}
-              <Box
-                sx={{
-                  backgroundColor: "#f4f7f5",
-                  borderRadius: 2,
-                  padding: 1.5,
-                }}
-              >
-                <Typography variant="body2" color="text.secondary">
+              <Box className="visu-produto-card">
+                <Typography
+                  className="visu-produto-card-label"
+                  variant="body2"
+                  color="text.secondary"
+                >
                   Estoque
                 </Typography>
 
-                <Typography sx={{ fontWeight: 600 }}>
+                <Typography className="visu-produto-card-valor">
                   {produto.Estoque} unidades
                 </Typography>
               </Box>
 
               {/* Preço */}
-              <Box
-                sx={{
-                  backgroundColor: "#f4f7f5",
-                  borderRadius: 2,
-                  padding: 1.5,
-                  gridColumn: {
-                    xs: "auto",
-                    sm: "1 / -1",
-                  },
-                }}
-              >
-                <Typography variant="body2" color="text.secondary">
+              <Box className="visu-produto-card visu-produto-card-preco">
+                <Typography
+                  className="visu-produto-card-label"
+                  variant="body2"
+                  color="text.secondary"
+                >
                   Preço
                 </Typography>
 
-                <Typography
-                  variant="h5"
-                  sx={{ fontWeight: 700, color: "success.main" }}
-                >
+                <Typography className="visu-produto-preco-valor" variant="h5">
                   {Number(produto.Preco).toLocaleString("pt-BR", {
                     style: "currency",
                     currency: "BRL",
@@ -162,21 +134,32 @@ export function DialogVisualizarProduto({
               </Box>
             </Box>
 
-            <Divider />
+            <Divider className="visu-produto-divisor" />
 
             {/* Histórico */}
-            <Box>
-              <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1 }}>
+            <Box className="visu-produto-historico">
+              <Typography
+                className="visu-produto-historico-titulo"
+                variant="subtitle1"
+              >
                 Histórico
               </Typography>
 
-              <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
-                <Typography variant="body2" color="text.secondary">
+              <Box className="visu-produto-historico-datas">
+                <Typography
+                  className="visu-produto-historico-texto"
+                  variant="body2"
+                  color="text.secondary"
+                >
                   <strong>Cadastro:</strong>{" "}
                   {new Date(produto.DataCadastro).toLocaleString("pt-BR")}
                 </Typography>
 
-                <Typography variant="body2" color="text.secondary">
+                <Typography
+                  className="visu-produto-historico-texto"
+                  variant="body2"
+                  color="text.secondary"
+                >
                   <strong>Última atualização:</strong>{" "}
                   {new Date(produto.DataAtualizacao).toLocaleString("pt-BR")}
                 </Typography>
@@ -186,22 +169,19 @@ export function DialogVisualizarProduto({
         )}
       </DialogContent>
 
+      {/* Rodapé */}
       <DialogActions
-        sx={{
-          padding: 2,
-          flexShrink: 0,
-        }}
+        className="visu-produto-acoes"
+        // sx={{
+        //   padding: 2,
+        //   flexShrink: 0,
+        // }}
       >
         <Button
+          className="visu-produto-botao-fechar"
           onClick={onClose}
           variant="contained"
           color="success"
-          sx={{
-            borderRadius: 2,
-            textTransform: "none",
-            fontWeight: 600,
-            paddingX: 3,
-          }}
         >
           Fechar
         </Button>

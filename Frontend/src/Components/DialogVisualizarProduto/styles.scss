@@ -1,0 +1,123 @@
+.visu-produto-form {
+  .MuiDialog-paper {
+    border-radius: 16px;
+    padding: 8px;
+    max-height: 88vh;
+    max-width: 1050px;
+    overflow: hidden;
+  }
+
+  .visu-produto-header {
+    font-size: 1.6rem;
+    font-weight: 700;
+    padding: 16px 24px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .visu-produto-conteudo {
+    overflow-y: auto;
+    padding: 25px;
+  }
+
+  .visu-produto-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  // .visu-produto-identificacao,
+  .visu-produto-identificacao-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+
+  .visu-produto-nome {
+    font-weight: 600;
+  }
+
+  .visu-produto-status {
+    font-weight: 800;
+  }
+
+  .visu-produto-codigo {
+    margin-top: 3px;
+  }
+
+  .visu-produto-descricao {
+    margin-top: 20px;
+  }
+
+  .visu-produto-descricao-titulo {
+    font-weight: 750;
+  }
+
+  .visu-produto-informacoes {
+    display: grid;
+    grid-template-columns: 1fr;
+
+    gap: 6px;
+
+    @media (min-width: 600px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .visu-produto-card {
+    background-color: #e9fff0;
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .visu-produto-card-label {
+    font-weight: 800;
+  }
+
+  .visu-produto-card-valor {
+    font-weight: 550;
+    font-style: italic;
+    text-decoration: underline;
+  }
+
+  .visu-produto-card-preco {
+    grid-column: auto;
+
+    @media (min-width: 600px) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .visu-produto-preco-valor {
+    font-weight: 600;
+    color: #2e7d32;
+  }
+
+  .visu-produto-historico-titulo {
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .visu-produto-historico-datas {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .visu-produto-historico-texto {
+    font-weight: 700;
+  }
+
+  .visu-produto-acoes {
+    padding: 2px;
+  }
+
+  .visu-produto-botao-fechar {
+    border-radius: 10px;
+    text-transform: none;
+    font-weight: 600;
+    margin: 10px;
+    padding: 5px 15px;
+  }
+}

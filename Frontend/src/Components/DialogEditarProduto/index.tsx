@@ -13,6 +13,7 @@ import {
   Typography,
   Chip,
 } from "@mui/material";
+import "./styles.scss";
 
 interface Categoria {
   idCategorias: number;
@@ -127,136 +128,73 @@ export function DialogEditarProduto({
 
   return (
     <Dialog
+      className="editar-produto-form"
       open={produto !== null}
       onClose={onClose}
       fullWidth
       maxWidth="md"
-      sx={{
-        "& .MuiDialog-paper": {
-          borderRadius: 4,
-          padding: 1,
-          maxHeight: "90vh",
-          overflow: "hidden",
-        },
-      }}
     >
-      <DialogTitle
-        sx={{
-          fontSize: "1.6rem",
-          fontWeight: 700,
-          px: 3,
-          py: 2,
-          borderBottom: "1px solid #e0e0e0",
-        }}
-      >
+      <DialogTitle className="editar-produto-header">
         Editar Produto
       </DialogTitle>
 
       <Box
+        className="editar-produto-formulario"
         component="form"
         onSubmit={handleSubmit}
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          minHeight: 0,
-        }}
       >
-        <DialogContent
-          sx={{
-            px: 3,
-            py: 2.5,
-            overflowY: "auto",
-          }}
-        >
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
+        <DialogContent className="editar-produto-conteudo">
+          <Box className="editar-produto-layout">
             {/* Identificação do produto */}
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                gap: 2,
-                pb: 2,
-                borderBottom: "1px solid #e0e0e0",
-              }}
-            >
+            <Box className="editar-produto-identificacao">
               <Box>
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 1,
-                    flexWrap: "wrap",
-                  }}
-                >
-                  <Box
-                    sx={{
-                      width: 5,
-                      height: 32,
-                      borderRadius: 2,
-                      bgcolor: "success.main",
-                    }}
-                  />
+                <Box className="editar-produto-nome">
+                  <Box className="editar-produto-status-indicator" />
 
-                  <Typography variant="h5" sx={{ fontWeight: 700 }}>
+                  <Typography
+                    className="editar-produto-nome-texto"
+                    variant="h5"
+                  >
                     {produto?.Nome}
                   </Typography>
                 </Box>
 
-                <Typography color="text.secondary" sx={{ mt: 0.5 }}>
+                <Typography className="editar-produto-codigo">
                   Código do produto: #{produto?.idProdutos}
                 </Typography>
               </Box>
 
               <Chip
+                className="tag-produto"
                 label={produto?.Status}
                 color={produto?.Status === "Ativo" ? "success" : "error"}
-                sx={{ fontWeight: 700 }}
               />
             </Box>
 
             {/* Informações do produto */}
-            <Box>
-              <Typography
-                variant="subtitle1"
-                sx={{
-                  fontWeight: 700,
-                  borderLeft: "5px solid",
-                  borderColor: "success.main",
-                  pl: 1.5,
-                  mb: 2,
-                }}
-              >
+            <Box className="editar-produto-informacoes">
+              <Typography className="editar-titulo-produto" variant="subtitle1">
                 Informações do produto
               </Typography>
 
-              <Box
-                sx={{
-                  display: "grid",
-                  gridTemplateColumns: {
-                    xs: "1fr",
-                    sm: "repeat(2, minmax(0, 1fr))",
-                  },
-                  gap: 2,
-                }}
-              >
+              <Box className="editar-produto-campos">
                 <TextField
+                  className="campo-produto"
                   label="Nome do produto"
                   value={nome}
                   onChange={(e) => setNome(e.target.value)}
                   required
                   fullWidth
-                  sx={campoSx}
                 />
 
                 <TextField
+                  className="campo-produto"
                   select
                   label="Categoria"
                   value={idCategorias}
                   onChange={(e) => setIdCategorias(Number(e.target.value))}
                   required
                   fullWidth
-                  sx={campoSx}
                 >
                   {categorias.map((categoria) => (
                     <MenuItem
@@ -269,13 +207,13 @@ export function DialogEditarProduto({
                 </TextField>
 
                 <TextField
+                  className="campo-produto campo-produto-descricao"
                   label="Descrição"
                   value={descricao}
                   onChange={(e) => setDescricao(e.target.value)}
                   multiline
-                  rows={2}
+                  rows={3}
                   fullWidth
-                  sx={{ gridColumn: { xs: "auto", sm: "1 / -1" }, ...campoSx }}
                 />
               </Box>
             </Box>
@@ -283,40 +221,26 @@ export function DialogEditarProduto({
             <Box sx={{ borderBottom: "1px solid #e0e0e0" }} />
 
             {/* Informações comerciais */}
-            <Box>
+            <Box className="editar-produto-comercial">
               <Typography
+                className="editar-titulo-comercial"
                 variant="subtitle1"
-                sx={{
-                  fontWeight: 700,
-                  borderLeft: "5px solid",
-                  borderColor: "success.main",
-                  pl: 1.5,
-                  mb: 2,
-                }}
               >
                 Informações comerciais
               </Typography>
 
-              <Box
-                sx={{
-                  display: "grid",
-                  gridTemplateColumns: {
-                    xs: "1fr",
-                    sm: "repeat(2, minmax(0, 1fr))",
-                  },
-                  gap: 2,
-                }}
-              >
+              <Box className="editar-produto-campos-comerciais">
                 <TextField
+                  className="campo-produto"
                   label="Preço (R$)"
                   value={preco}
                   onChange={(e) => setPreco(e.target.value)}
                   required
                   fullWidth
-                  sx={campoSx}
                 />
 
                 <TextField
+                  className="campo-produto"
                   label="Quantidade em estoque"
                   type="number"
                   value={estoque}
@@ -329,10 +253,10 @@ export function DialogEditarProduto({
                   }}
                   required
                   fullWidth
-                  sx={campoSx}
                 />
 
                 <TextField
+                  className="campo-produto"
                   select
                   label="Status do produto"
                   value={status}
@@ -340,28 +264,20 @@ export function DialogEditarProduto({
                     setStatus(e.target.value as "Ativo" | "Inativo")
                   }
                   fullWidth
-                  sx={campoSx}
                 >
                   <MenuItem value="Ativo">Ativo</MenuItem>
                   <MenuItem value="Inativo">Inativo</MenuItem>
                 </TextField>
 
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 1,
-                    bgcolor: "#eaf6ec",
-                    borderRadius: 2,
-                    px: 2,
-                    py: 1.5,
-                  }}
-                >
-                  <Typography color="success.dark" sx={{ fontSize: "1.2rem" }}>
+                <Box className="editar-produto-campos-comerciais-info">
+                  <Typography
+                    className="editar-produto-balao"
+                    color="success.dark"
+                  >
                     ⓘ
                   </Typography>
 
-                  <Typography variant="body2">
+                  <Typography className="editar-produto-balao" variant="body2">
                     Os campos marcados com * são obrigatórios.
                   </Typography>
                 </Box>
@@ -371,39 +287,21 @@ export function DialogEditarProduto({
         </DialogContent>
 
         {/* Rodapé */}
-        <DialogActions
-          sx={{
-            px: 3,
-            py: 2,
-            borderTop: "1px solid #e0e0e0",
-            gap: 1,
-          }}
-        >
+        <DialogActions className="buttons-rodape">
           <Button
+            className="button-cancelar button-acoes-rodape"
             onClick={onClose}
             variant="outlined"
             color="inherit"
-            sx={{
-              borderRadius: 2,
-              px: 3,
-              py: 1,
-              textTransform: "none",
-            }}
           >
             Cancelar
           </Button>
 
           <Button
+            className="button-acoes-rodape"
             type="submit"
             variant="contained"
             color="success"
-            sx={{
-              borderRadius: 2,
-              px: 3,
-              py: 1,
-              fontWeight: 700,
-              textTransform: "none",
-            }}
           >
             Salvar alterações
           </Button>
