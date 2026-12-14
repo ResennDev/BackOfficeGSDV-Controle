@@ -26,22 +26,17 @@ import "./styles.scss";
 export function Produtos() {
   const [sidebarAberta, setSidebarAberta] = useState(true);
   const [produtos, setProdutos] = useState<Produto[]>([]);
-
   const [produtoSelecionado, setProdutoSelecionado] = useState<Produto | null>(
     null,
   );
-
   const [produtoEditando, setProdutoEditando] = useState<Produto | null>(null);
-
   const [produtoExcluindo, setProdutoExcluindo] = useState<Produto | null>(
     null,
   );
-
   const [pesquisa, setPesquisa] = useState("");
-
   // Paginação
   const [paginaAtual, setPaginaAtual] = useState(1);
-  const produtosPorPagina = 5;
+  const produtosPorPagina = 8;
 
   // Normaliza o texto para facilitar a pesquisa
   function normalizarTexto(texto: string) {
@@ -166,6 +161,7 @@ export function Produtos() {
     }
   }
 
+
   return (
     <div className="container-produtos-page">
       <Sidebar aberta={sidebarAberta} setAberta={setSidebarAberta} />
@@ -219,7 +215,7 @@ export function Produtos() {
                     </td>
 
                     <td className="coluna-descricao">
-                      <span>{produto.Descricao}</span>
+                      <span>{produto.Descricao || "Produto sem descrição."}</span>
                     </td>
 
                     <td className="coluna-categoria">{produto.Categoria}</td>

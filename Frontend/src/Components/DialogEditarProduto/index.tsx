@@ -35,27 +35,27 @@ export function DialogEditarProduto({
   const [descricao, setDescricao] = useState("");
   const [idCategorias, setIdCategorias] = useState<number>(0);
   const [categorias, setCategorias] = useState<Categoria[]>([]);
-  const [preco, setPreco] = useState("");
   const [estoque, setEstoque] = useState("");
   const [status, setStatus] = useState<"Ativo" | "Inativo">("Ativo");
+  const [precoCentavos, setPrecoCentavos] = useState<number>(0);
 
   // Estilo padrão dos campos
-  const campoSx = {
-    "& .MuiOutlinedInput-root": {
-      borderRadius: 2,
-      backgroundColor: "#fff",
-      "&:hover fieldset": {
-        borderColor: "#2e7d32",
-      },
-      "&.Mui-focused fieldset": {
-        borderColor: "#2e7d32",
-        borderWidth: 2,
-      },
-    },
-    "& .MuiInputLabel-root.Mui-focused": {
-      color: "#2e7d32",
-    },
-  };
+  // const campoSx = {
+  //   "& .MuiOutlinedInput-root": {
+  //     borderRadius: 2,
+  //     backgroundColor: "#fff",
+  //     "&:hover fieldset": {
+  //       borderColor: "#2e7d32",
+  //     },
+  //     "&.Mui-focused fieldset": {
+  //       borderColor: "#2e7d32",
+  //       borderWidth: 2,
+  //     },
+  //   },
+  //   "& .MuiInputLabel-root.Mui-focused": {
+  //     color: "#2e7d32",
+  //   },
+  // };
 
   // Busca as categorias disponíveis no banco
   useEffect(() => {
@@ -84,7 +84,7 @@ export function DialogEditarProduto({
       setNome(produto.Nome);
       setDescricao(produto.Descricao);
       setIdCategorias(produto.idCategorias);
-      setPreco(String(produto.Preco).replace(".", ","));
+      setPrecoCentavos(Math.round(Number(produto.Preco) * 100));
       setEstoque(String(produto.Estoque));
       setStatus(produto.Status);
     }
@@ -95,7 +95,7 @@ export function DialogEditarProduto({
 
     if (!produto) return;
 
-    const precoConvertido = Number(preco.replace(",", "."));
+    const precoConvertido = precoCentavos / 100;
     const estoqueConvertido = Number(estoque);
 
     if (
@@ -231,10 +231,20 @@ export function DialogEditarProduto({
 
               <Box className="editar-produto-campos-comerciais">
                 <TextField
+                  id="preco"
                   className="campo-produto"
                   label="Preço (R$)"
-                  value={preco}
-                  onChange={(e) => setPreco(e.target.value)}
+                  name="preco"
+                  type="text"
+                  inputMode="numeric"
+                  value={new Intl.NumberFormat("pt-BR", {
+                    style: "currency",
+                    currency: "BRL",
+                  }).format(precoCentavos / 100)}
+                  onChange={(e) => {
+                    const somenteNumeros = e.target.value.replace(/\D/g, "");
+                    setPrecoCentavos(Number(somenteNumeros || 0));
+                  }}
                   required
                   fullWidth
                 />
