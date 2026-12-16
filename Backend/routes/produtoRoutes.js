@@ -72,7 +72,7 @@ router.get("/", (req, res) => {
     FROM produtos p
     INNER JOIN categorias c
       ON p.idCategorias = c.idCategorias
-    ORDER BY p.idProdutos DESC
+    ORDER BY p.idProdutos ASC
   `;
 
   connection.query(sql, (erro, resultados) => {

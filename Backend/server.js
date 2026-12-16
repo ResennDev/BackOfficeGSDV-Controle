@@ -7,6 +7,7 @@ require("dotenv").config();
 const authRoutes = require("./routes/authRoutes");
 const sessionStore = require("./database/sessionStore");
 const produtosRoutes = require("./routes/produtoRoutes");
+const usuariosRoutes = require("./routes/usuarioRoutes");
 
 const app = express();
 
@@ -53,6 +54,7 @@ app.use(
 // Rotas de autenticação
 app.use("/auth", authRoutes);
 app.use("/produtos", produtosRoutes);
+app.use("/usuarios", usuariosRoutes);
 
 // Teste da API
 app.get("/", (req, res) => {

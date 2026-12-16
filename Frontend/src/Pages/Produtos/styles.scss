@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
 }
@@ -193,6 +194,53 @@
 
     tbody tr:last-child td {
       border-bottom: none;
+    }
+  }
+
+  // ORDENAÇÃO DAS COLUNAS
+
+  // Versão anterior (mantida para comparação)
+  // Não havia um estilo específico para os botões de ordenação.
+  // Os cabeçalhos eram apresentados apenas como textos.
+  //
+  // .ordenacao-coluna {
+  //   background: transparent;
+  //   border: none;
+  // }
+
+  // Nova versão: estilo dos cabeçalhos ordenáveis
+
+  .ordenacao-coluna {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #008b2e;
+    }
+
+    .indicador-ordenacao {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      min-width: 12px;
+
+      color: #008b2e;
+      font-size: 15px;
+      font-weight: 700;
     }
   }
 
